@@ -399,8 +399,19 @@ Verified: `node --check`, 153/153 tests including a new structural/post-closure 
 
 Five generated SVG transcriptions (`assets/loop-nippur.svg`, `loop-athens.svg`, `loop-han.svg`, `loop-latin.svg`, `loop-baghdad.svg`) render beside the first five loop entries after campaign closure. Each shows a period line, a blank holder or handler field, and the same boxed diagonal mark. The mark is also named in the `nAudit` exhibit and in the register’s caveat. A new 2026-02-18 staff-log entry records Lin’s five external catalogue numbers (NIP-17, ATH-17, HAN-17, LAT-17, BAG-17), giving the plates a diegetic source without adding a required puzzle step.
 
-The ancient lines are short period-style phrases with Chinese/English context, not certified translations or new historical evidence. The images are static SVG with no external requests; the build copies the assets directory. Verified: 153/153 tests including SVG existence and post-closure rendering, byte-verified artifact, and 375/1280 browser rendering with all five plates loaded and no horizontal overflow. These additions are local and were not part of the pushed commit.
+The ancient lines are short period-style phrases with Chinese/English context, not certified translations or new historical evidence. The images are static SVG with no external requests; the build copies the assets directory. A public comparison sheet (`assets/loop-sheet.svg`) now sits in the 2026-02-18 staff-log entry, so the five-language mark is visible before the ending. Verified: 153/153 tests including SVG existence and post-closure rendering, byte-verified artifact, and static serving of the sheet; the hidden register was previously checked at 375/1280 with all five plates loaded and no horizontal overflow. These later additions are local and were not part of the pushed commit.
 
 ### Branch publication
 
 The user subsequently authorized committing this checkpoint and pushing it to `fix/player-playability-repairs`. The `Player site` workflow triggers only on `main`; this branch push does not deploy or change the public site. No merge, Pages setting change or deployment is authorized by this entry.
+
+## December 2 playability and discovery pass — local checkpoint
+
+A goal-directed review of the deployed redesign found four gaps between “readable archive” and “playable, inspirational archive”. These changes are local and not deployed.
+
+- Document actions now read as verbs (`核对登记栏`, `核对机构著录`, `核对夹页`, … / `Check the registry`, `Check the institution entry`, …) and the action summary is set in body ink rather than secondary grey, so the only actionable control on a document is visible without becoming a tutorial.
+- Every page footer now discloses, outside the fiction, that the full chain includes one physical QR pickup and that no travel should be arranged before the organizer confirms placement. `index.html` gained the same footer; catalog, log and finale pages carry the same line.
+- The catalog carries a direct cross-reference to the 2026-02-18 external-comparison entry (`log.html#external-comparison`), where the public five-language comparison sheet is shown. This makes the loop motif discoverable before the ending without adding a required puzzle step.
+- The site brand carries the same boxed-diagonal mark as the five external transcriptions, drawn in CSS with no extra markup or text.
+
+Verification: 153/153 tests, syntax and whitespace checks, rebuilt player-only artifact with byte/tree verification, and local serving checks for the footer line, cross-reference, log anchor, action label, brand mark and comparison sheet. Browser screenshot re-verification was unavailable this pass because the browser tool disconnected; the changes are CSS/text and the existing responsive tests still pass. A blind playtest, organizer field confirmation and live deployment remain open.

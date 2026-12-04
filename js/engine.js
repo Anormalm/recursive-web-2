@@ -287,10 +287,10 @@
   default:return ''
  }}
  const actionNames={
-  registry:['登记栏转写','Registry transcription'],institution:['机构著录','Institution reference'],namecode:['名单转写','Name transcription'],building:['建筑名称著录','Building reference'],
-  reelnote:['夹页转写','Insert transcription'],dial:['触点转写','Contact transcription'],tracks:['信号转写','Signal transcription'],noisewords:['录音转写','Recording transcription'],
-  audit:['处理记录核对','Processing record comparison'],hiddenindex:['分发件重组','Distributed record reconstruction'],annex:['附录转写','Annex transcription'],recursion:['引用件转写','Reference transcription'],
-  provenance:['来源字段核对','Source field comparison'],triangulate:['复核栏著录','Survey reference'],masterkey:['封存件恢复','Sealed record recovery']
+  registry:['核对登记栏','Check the registry'],institution:['核对机构著录','Check the institution entry'],namecode:['核对名单','Check the name list'],building:['核对楼名','Check the building name'],
+  reelnote:['核对夹页','Check the insert'],dial:['核对触点','Check the contacts'],tracks:['核对信号','Check the signal'],noisewords:['核对录音','Check the recording'],
+  audit:['核对处理记录','Check the processing record'],hiddenindex:['核对分发件','Check the distributed record'],annex:['核对附录','Check the annex'],recursion:['核对引用件','Check the reference'],
+  provenance:['核对来源字段','Check the source fields'],triangulate:['核对外业复核','Check the survey'],masterkey:['恢复封存件','Recover the sealed record']
  };
  function renderAnswerPanel(s,done){if(done||!canInvestigate(stepIdx(s.id)))return '';if(s.kind==='drop')return renderFeedback();
   if(['wave','hamming','verdict'].includes(s.kind))return `<div class="document-action">${renderSpecialControls(s)}${renderFeedback()}</div>`;

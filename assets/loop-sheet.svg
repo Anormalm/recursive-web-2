@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" role="img" aria-label="Contact sheet of five external catalogue transcriptions, each with the same boxed diagonal mark beside a blank field">
+ <rect width="720" height="760" fill="#FAFAF7"/>
+ <text x="28" y="38" font-family="Courier New, monospace" font-size="15" fill="#181818">EXTERNAL CATALOGUE COMPARISON / 外馆目录比对</text>
+ <text x="28" y="60" font-size="12" fill="#626262">Lin Cheng · 2026-02-18 · transcriptions only; originals not held</text>
+
+ <g>
+  <rect x="28" y="82" width="320" height="200" fill="#CBB894" stroke="#8E7A58" stroke-width="1.5"/>
+  <text x="42" y="106" font-family="Courier New, monospace" font-size="14" fill="#3B3226">NIP-17</text>
+  <defs><path id="w" d="M0 0 L9 4 L0 8 Z" fill="#3B3226"/></defs>
+  <g opacity=".8">
+   <use href="#w" x="44" y="126"/><use href="#w" x="66" y="126"/><use href="#w" x="88" y="126"/><use href="#w" x="110" y="126"/><use href="#w" x="132" y="126"/>
+   <use href="#w" x="44" y="144"/><use href="#w" x="72" y="144"/><use href="#w" x="100" y="144"/><use href="#w" x="128" y="144"/>
+  </g>
+  <text x="42" y="186" font-family="Courier New, monospace" font-size="18" fill="#3B3226">MU NU.SAR</text>
+  <line x1="42" y1="212" x2="238" y2="212" stroke="#8E7A58" stroke-width="1.5"/>
+  <text x="42" y="234" font-size="11" fill="#6B5C44">HOLDER / 持有人</text>
+  <g transform="translate(292,208)"><rect width="26" height="26" fill="none" stroke="#743C37" stroke-width="2"/><line x1="0" y1="0" x2="26" y2="26" stroke="#743C37" stroke-width="2"/></g>
+ </g>
+
+ <g>
+  <rect x="372" y="82" width="320" height="200" fill="#D8D8D2" stroke="#8F8F86" stroke-width="1.5"/>
+  <text x="386" y="106" font-family="Courier New, monospace" font-size="14" fill="#3E3E3A">ATH-17</text>
+  <text x="386" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#3E3E3A">τὸ ὄνομα</text>
+  <text x="386" y="170" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#3E3E3A">οὐ γέγραπται</text>
+  <line x1="386" y1="212" x2="582" y2="212" stroke="#8F8F86" stroke-width="1.5"/>
+  <text x="386" y="234" font-size="11" fill="#6E6E66">HANDLER / 经手人</text>
+  <g transform="translate(636,208)"><rect width="26" height="26" fill="none" stroke="#743C37" stroke-width="2"/><line x1="0" y1="0" x2="26" y2="26" stroke="#743C37" stroke-width="2"/></g>
+ </g>
+
+ <g>
+  <rect x="28" y="302" width="320" height="200" fill="#D9C39A" stroke="#B79A6C" stroke-width="1.5"/>
+  <g stroke="#C2A878" stroke-width="1.5"><line x1="96" y1="306" x2="96" y2="498"/><line x1="184" y1="306" x2="184" y2="498"/><line x1="272" y1="306" x2="272" y2="498"/></g>
+  <text x="42" y="326" font-family="Courier New, monospace" font-size="14" fill="#4A3B26">HAN-17</text>
+  <text x="42" y="386" font-family="'Kaiti SC', 'STKaiti', KaiTi, serif" font-size="26" fill="#3A2D1C">持有人闕</text>
+  <text x="42" y="418" font-family="'Kaiti SC', 'STKaiti', KaiTi, serif" font-size="26" fill="#3A2D1C">勿補</text>
+  <line x1="42" y1="442" x2="238" y2="442" stroke="#8E7448" stroke-width="1.5"/>
+  <text x="42" y="464" font-size="11" fill="#6B5738">HOLDER / 持有人</text>
+  <g transform="translate(292,428)"><rect width="26" height="26" fill="none" stroke="#743C37" stroke-width="2"/><line x1="0" y1="0" x2="26" y2="26" stroke="#743C37" stroke-width="2"/></g>
+ </g>
+
+ <g>
+  <rect x="372" y="302" width="320" height="200" fill="#E8DFC8" stroke="#A89874" stroke-width="1.5"/>
+  <text x="386" y="326" font-family="Courier New, monospace" font-size="14" fill="#463A24">LAT-17</text>
+  <text x="386" y="366" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#463A24">Nomen possessoris</text>
+  <text x="386" y="390" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#463A24">deest.</text>
+  <line x1="386" y1="432" x2="582" y2="432" stroke="#A89874" stroke-width="1.5"/>
+  <text x="386" y="454" font-size="11" fill="#6C5C40">HOLDER / 持有人</text>
+  <text x="386" y="482" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#743C37">ne suppleas</text>
+  <g transform="translate(636,428)"><rect width="26" height="26" fill="none" stroke="#743C37" stroke-width="2"/><line x1="0" y1="0" x2="26" y2="26" stroke="#743C37" stroke-width="2"/></g>
+ </g>
+
+ <g>
+  <rect x="28" y="522" width="320" height="200" fill="#E6DCC4" stroke="#A08E68" stroke-width="1.5"/>
+  <text x="42" y="546" font-family="Courier New, monospace" font-size="14" fill="#4A3B22">BAG-17</text>
+  <text x="318" y="596" direction="rtl" text-anchor="end" font-family="'Geeza Pro', 'Noto Naskh Arabic', serif" font-size="20" fill="#3D2F1C">اسم المالك بياض</text>
+  <line x1="42" y1="652" x2="238" y2="652" stroke="#A08E68" stroke-width="1.5"/>
+  <text x="42" y="674" font-size="11" fill="#6E5C3C">HOLDER / 持有人</text>
+  <text x="318" y="674" direction="rtl" text-anchor="end" font-family="'Geeza Pro', 'Noto Naskh Arabic', serif" font-size="13" fill="#743C37">لا تملأ</text>
+  <g transform="translate(292,648)"><rect width="26" height="26" fill="none" stroke="#743C37" stroke-width="2"/><line x1="0" y1="0" x2="26" y2="26" stroke="#743C37" stroke-width="2"/></g>
+ </g>
+
+ <g>
+  <rect x="372" y="522" width="320" height="200" fill="none" stroke="#D6D6D0" stroke-width="1"/>
+  <g transform="translate(486,584)"><rect width="92" height="92" fill="none" stroke="#743C37" stroke-width="4"/><line x1="0" y1="0" x2="92" y2="92" stroke="#743C37" stroke-width="4"/></g>
+  <text x="532" y="710" text-anchor="middle" font-size="12" fill="#626262">same mark / 同一记号</text>
+ </g>
+
+ <text x="28" y="748" font-size="11" fill="#626262">five blank fields, five languages, one mark / 五份空白栏，五种文字，同一个记号</text>
+</svg>
