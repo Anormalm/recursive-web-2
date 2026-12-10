@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 480 318" role="img" aria-labelledby="title desc">
+ <title id="title">1986 · 散页背面 / Verso of a loose repair slip</title>
+ <!-- ingest-root: core-17/ · operator: [blank] · filed-without-return -->
+ <desc id="desc">A loose fictional archive slip with a handwritten note: 這一頁我見過。別把它還我。夾進去，明早它又會在我桌上。 Translation: I’ve seen this page before. Don’t give it back to me. File it, and tomorrow morning it’ll be on my desk again.</desc>
+ <rect width="480" height="318" fill="#eeebe0"/>
+ <path d="M23 16L462 22 455 224 65 227 22 218Z" fill="#d9d1b9" stroke="#a99e81"/>
+ <path d="M31 21L460 25 455 216 410 220 322 216 281 221 176 217 71 223 26 214Z" fill="#e6dec6"/>
+ <path d="M40 58Q244 52 448 62M42 90Q235 84 448 91M42 122Q235 115 448 122M41 154Q235 148 447 156M40 186Q235 181 447 187" fill="none" stroke="#857a5b" opacity=".36"/>
+ <path d="M253 24Q252 90 249 157L247 218" fill="none" stroke="#a79773" opacity=".52"/>
+ <circle cx="43" cy="35" r="5" fill="#eeebe0" stroke="#a99e81"/>
+ <circle cx="70" cy="35" r="5" fill="#eeebe0" stroke="#a99e81"/>
+ <g transform="rotate(-2 218 120)" fill="#3c3c38" font-family="Kaiti SC, STKaiti, KaiTi, serif" font-size="25" lang="zh-Hant">
+  <text x="58" y="101">這一頁我見過。</text>
+  <text x="55" y="140">別把它還我。</text>
+  <text x="61" y="179">夾進去，明早它又會在我桌上。</text>
+ </g>
+ <text x="24" y="250" fill="#494237" font-family="Courier New, monospace" font-size="13">1986 · VERSO · CORE-17 · ZEPHYR FACSIMILE</text>
+ <g fill="#39362f" font-family="Georgia, serif" font-size="15" lang="en">
+  <text x="24" y="278">I’ve seen this page before. Don’t give it back to me.</text>
+  <text x="24" y="300">File it, and tomorrow morning it’ll be on my desk again.</text>
+ </g>
+</svg>

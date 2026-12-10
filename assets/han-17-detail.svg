@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="306" viewBox="0 0 480 306" role="img" aria-labelledby="title desc">
+ <title id="title">HAN-17 — 木牍抄件 / Wooden-slip facsimile</title>
+ <!-- ingest-root: core-17/ · die: 17 · edge-defect: top-right · do not retouch -->
+ <desc id="desc">A blank holder line. Beside it is a square crossed by a diagonal; the upper edge breaks into a small stepped gap near the right corner.</desc>
+ <defs>
+  <linearGradient id="wood" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#a38452"/><stop offset=".37" stop-color="#d3b47d"/><stop offset=".73" stop-color="#c1a06b"/><stop offset="1" stop-color="#a68654"/></linearGradient>
+ </defs>
+ <rect width="480" height="306" fill="#f7f4ec"/>
+ <path d="M0 0H480V230H0Z" fill="url(#wood)"/>
+ <g fill="none" stroke="#674829" opacity=".38">
+  <path d="M0 18Q130 3 290 18T480 17M0 47Q106 52 213 43T480 47M0 70Q140 55 322 64L480 61M0 194Q106 181 257 197T480 189M0 217Q200 196 480 215"/>
+  <path d="M74 0Q61 100 72 230M186 0Q177 109 182 230M298 0Q286 94 294 230M404 0Q394 148 402 230" stroke-width="2"/>
+ </g>
+ <path d="M0 228L48 230 119 227 178 230 283 228 363 230 429 226 480 229" fill="none" stroke="#765b38" stroke-width="2"/>
+ <text x="38" y="95" fill="#2d2519" font-family="Kaiti SC, STKaiti, KaiTi, serif" font-size="32" lang="lzh">持有人闕，勿補</text>
+ <path d="M38 150H283" stroke="#634a30" stroke-width="2"/>
+ <path transform="translate(348 112)" d="M0 0H30l4 5h5m6-5h5v50H0V0M0 0L50 50" fill="none" stroke="#71382c" stroke-width="3"/>
+ <text x="24" y="258" fill="#39352d" font-family="Courier New, monospace" font-size="17">HAN-17 · ZEPHYR FACSIMILE</text>
+ <text x="24" y="284" fill="#514b3f" font-family="Courier New, monospace" font-size="14">https://anormalm.com/recursive-web-2/</text>
+</svg>

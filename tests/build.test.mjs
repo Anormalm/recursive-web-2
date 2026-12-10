@@ -17,6 +17,53 @@ for(const [name,base] of [['root','/'],['project','/recursive-web-2/']])test('pl
  const missing=new URL('unknown/deep/file','https://example.test'+base);
  assert.equal(new URL('index.html',new URL(base,missing)).pathname,base+'index.html');
  const robots=readFileSync(join(out,'robots.txt'),'utf8');for(const file of ['1986-reel-a.wav','1986-reel-b.wav'])assert.ok(robots.includes(base+'evidence/'+file));
+ const catalog=readFileSync(join(out,'catalog.html'),'utf8'),log=readFileSync(join(out,'log.html'),'utf8');
+ const logLink=catalog.match(/id="catalog-comparison-link" href="([^"]+)"/)?.[1];assert.ok(logLink);
+ const site=new URL(base,'https://example.test'),logUrl=new URL(logLink,new URL('catalog.html',site));
+ assert.equal(logUrl.pathname,base+'log.html');assert.equal(logUrl.hash,'#external-comparison');
+ assert.match(log,/id="external-comparison"/);
+ const panel=log.split('<li id="external-comparison">')[1].split('</li>')[0];
+ const plates=['assets/han-17-detail.svg','assets/bag-17-detail.svg'];
+ const proof='evidence/2026-02-18-comparison-proof-v1.txt',clean='evidence/2026-02-18-comparison-clean-v2.txt';
+ for(const resource of [...plates,proof,clean]){
+  assert.ok(panel.includes(`href="${resource}"`),resource);
+  assert.equal(new URL(resource,logUrl).pathname,base+resource);assert.ok(existsSync(join(out,resource)),resource);
+ }
+ const images=plates.map(file=>readFileSync(join(out,file),'utf8'));
+ const mark=image=>image.match(/<path transform="translate\(348 112\)" d="([^"]+)"/)?.[1];
+ assert.ok(mark(images[0])?.includes('l4 5h5m6-5'));assert.equal(mark(images[0]),mark(images[1]));
+ assert.match(images[0],/HAN-17/);assert.match(images[0],/anormalm\.com\/recursive-web-2\//);assert.match(images[1],/lang="ar" direction="rtl"/);
+ for(const image of images)assert.doesNotMatch(image,/<script|<foreignObject|\b(?:href|src)\s*=|url\((?!#)/i);
+ const earlier=readFileSync(join(out,proof),'utf8'),later=readFileSync(join(out,clean),'utf8');
+ // A BOM keeps the bilingual text legible on static hosts that omit a charset.
+ for(const note of [earlier,later]){assert.match(note,/^﻿泽风计划/);assert.match(note,/Fictional archive material/);assert.match(note,/The holder field is to be copied as found: blank\./);}
+ assert.match(earlier,/Signature: ____________/);assert.match(earlier,/If you’re reading this from the clean copy, I signed it again\./);
+ assert.match(later,/Signed: Lin Cheng/);assert.doesNotMatch(later,/I signed it again/);assert.notEqual(earlier,later);
+ const verso='assets/repair-1986-loose-copy-verso.svg';
+ const repair=log.match(/<li>[^\n]*OCR merge anomaly[^\n]*<\/li>/)?.[0];assert.ok(repair);
+ assert.match(earlier,/“OCR merge anomaly,” repair log, same date\./);assert.doesNotMatch(later,/OCR merge anomaly/);
+ assert.ok(repair.includes(`href="${verso}"`));assert.ok(!panel.includes(verso));
+ assert.equal(new URL(verso,logUrl).pathname,base+verso);
+ const slip=readFileSync(join(out,verso),'utf8');
+ assert.match(slip,/ZEPHYR FACSIMILE/);assert.match(slip,/CORE-17/);assert.match(slip,/lang="zh-Hant"/);
+ assert.match(slip,/別把它還我。/);assert.match(slip,/Don’t give it back to me\./);
+ assert.doesNotMatch(slip,/<script|<foreignObject|\b(?:href|src)\s*=|url\((?!#)/i);
+ for(const raw of [...images,slip])assert.match(raw,/<!--[^>]*core-17\/[^>]*-->/);
+ const coreHtml=readFileSync(join(out,'core-17/index.html'),'utf8');
+ assert.match(coreHtml,/SEGMENT ROBOT :: T1JJR0lOQUwg/);
+ assert.equal((coreHtml.match(/class="i18n-zh"/g)||[]).length,(coreHtml.match(/class="i18n-en"/g)||[]).length);
+ const coreUrl=new URL('core-17/',site);
+ for(const item of ['die-impression.svg','blank-holder-sheet.txt']){
+  assert.ok(coreHtml.includes(`href="${item}"`),item);
+  assert.equal(new URL(item,coreUrl).pathname,base+'core-17/'+item);
+  assert.ok(existsSync(join(out,'core-17',item)),item);
+ }
+ const die=readFileSync(join(out,'core-17/die-impression.svg'),'utf8');
+ assert.ok(die.includes(mark(images[0])));
+ assert.doesNotMatch(die,/<script|<foreignObject|\b(?:href|src)\s*=|url\((?!#)/i);
+ const blankSheet=readFileSync(join(out,'core-17/blank-holder-sheet.txt'),'utf8');
+ assert.match(blankSheet,/^﻿泽风计划/);assert.match(blankSheet,/Fictional archive material/);
+ assert.match(blankSheet,/HOLDER: _+/);assert.match(blankSheet,/does not log downloads or read local files/);
  mkdirSync(join(out,'tests'));writeFileSync(join(out,'tests','probe.txt'),'excluded fixture');
  assert.throws(()=>execFileSync(process.execPath,[...args,'--verify'],{stdio:'pipe'}));
 });

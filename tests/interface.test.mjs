@@ -29,11 +29,17 @@ test('actual language link fallback is limited to same-origin page links',()=>{
  for(const [href,eligible] of [['catalog.html?filter=open#row',true],['core-17/',true],['https://outside.example/catalog.html',false],['assets/1946-scan.jpg',false]]){const a={href,getAttribute:()=>href};p.click(a);
  if(eligible){const next=new URL(a.href);assert.equal(next.searchParams.get('lang'),'en');if(href.startsWith('catalog')){assert.equal(next.searchParams.get('filter'),'open');assert.equal(next.hash,'#row');}}else assert.equal(a.href,href);}
 });
-function chromePage({files,locale='zh',catalogPage=true,api=true}={}){
+function chromePage({files,locale='zh',catalogPage=true,api=true,comparison=false}={}){
  const events={},listeners={};let listener,unsubscribed=0,replacements=0,document;
  const element=tag=>({tag,dataset:{},children:[],textContent:'',hidden:false,value:'',events:{},append(...nodes){this.children.push(...nodes);},setAttribute(k,v){this[k]=v;},addEventListener(name,fn){this.events[name]=fn;},focus(options){document.activeElement=this;this.focusOptions=options;},replaceChildren(...nodes){replacements++;this.children=nodes;if(this.children.includes(document.activeElement))document.activeElement=null;}});
  const nodes={'station-identity':element('div')};
  if(catalogPage)for(const [id,tag] of [['catalog-files','ul'],['catalog-search','input'],['catalog-search-form','form'],['catalog-empty','p'],['catalog-search-label','label']])nodes[id]=element(tag);
+ if(comparison){
+  const row=nodes['catalog-comparison']=element('li'),link=nodes['catalog-comparison-link']=element('a');
+  link.href='log.html#external-comparison';link.textContent='外馆目录比对 External catalogue comparison';
+  row.querySelectorAll=selector=>{assert.equal(selector,'[data-catalog-key]');return [{textContent:'HAN-17 / BAG-17'},link,{textContent:'2026-02-18 工作记录 Staff note'}];};
+  nodes['catalog-files'].append(row);
+ }
  const toggle=element('button'),title={dataset:{en:'Catalog'}},description={content:'中文说明',dataset:{en:'Catalog description'}};
  const url=new URL('https://example.test/recursive-web-2/catalog.html?lang='+locale),location={href:url.href,origin:url.origin,search:url.search,assign(href){this.assigned=href;}};
  document={title:'馆藏目录',readyState:'complete',baseURI:url.href,documentElement:{dataset:{lang:locale}},activeElement:null,head:{querySelector:()=>title},querySelector:()=>description,querySelectorAll:()=>[toggle],getElementById:id=>nodes[id],createElement:element,addEventListener(name,fn){(listeners[name]??=[]).push(fn);},dispatchEvent(event){for(const fn of listeners[event.type]||[])fn(event);return !event.defaultPrevented;}};
@@ -76,6 +82,22 @@ test('actual catalog keeps search and keyboard focus across updates and in-place
  search.focus();p.document.dispatchEvent({type:'click',target:{closest:s=>s==='[data-lang-toggle]'?p.toggle:null},preventDefault(){}});
  assert.equal(p.location.assigned,undefined);assert.equal(p.document.documentElement.lang,'en');assert.equal(search.value,'1946');assert.equal(p.document.activeElement,search);assert.equal(new URL(p.link(p.rows()[0]).href).searchParams.get('lang'),'en');
  p.update({...p.model,files:[]});assert.equal(search.value,'1946');assert.equal(p.document.activeElement,search);
+});
+
+test('detached plate references resolve to a stable bilingual catalogue row without engine records',()=>{
+ for(const locale of ['zh','en']){
+  const p=chromePage({locale,files:[],comparison:true}),row=p.nodes['catalog-comparison'],link=p.nodes['catalog-comparison-link'];
+  for(const query of ['han-17','ＢＡＧ－１７','HAN-17 2026-02-18','BAG-17 工作记录','HAN-17 Staff note']){
+   p.search(query);assert.deepEqual(p.rows(),[row],query);assert.equal(p.nodes['catalog-empty'].hidden,true);
+  }
+  const href=new URL(link.href);assert.equal(href.pathname,'/recursive-web-2/log.html');assert.equal(href.hash,'#external-comparison');assert.equal(href.searchParams.get('lang'),locale);
+  p.search('stepped gap');assert.equal(p.rows().length,0);assert.equal(p.nodes['catalog-empty'].hidden,false);assert.match(p.nodes['catalog-empty'].textContent,/没有匹配|Nothing matches/);
+  p.search('HAN-17');link.focus();
+  const next=locale==='zh'?'en':'zh';p.location.search='?lang='+next;p.update({...p.model,locale:next,files:[{id:'registry',title:'Registry',accessible:true}]});
+  assert.deepEqual(p.rows(),[row]);assert.equal(p.document.activeElement,link);assert.equal(link.focusOptions.preventScroll,true);
+  assert.equal(p.nodes['catalog-search'].value,'HAN-17');assert.equal(new URL(link.href).searchParams.get('lang'),next);
+ }
+ const fallback=chromePage({api:false,comparison:true});assert.equal(fallback.nodes['catalog-comparison-link'].href,'log.html#external-comparison');assert.equal(fallback.nodes['catalog-comparison'].hidden,false);
 });
 
 test('actual chrome safely handles reading-only pages and a missing engine',()=>{

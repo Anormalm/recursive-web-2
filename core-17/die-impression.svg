@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 480 306" role="img" aria-labelledby="title desc">
+ <title id="title">DIE 17 — 印模试打样 / Master stamp impression</title>
+ <!-- ingest-root: core-17/ · die: 17 · edge-defect: top-right · master strike -->
+ <desc id="desc">A test card carrying one enlarged impression and two full-size strikes of Die 17: a square crossed by a diagonal whose top edge breaks into a small stepped gap near the right corner.</desc>
+ <rect width="480" height="306" fill="#f7f4ec"/>
+ <rect x="16" y="16" width="448" height="208" fill="#efe9da" stroke="#b9ad95" stroke-width="1"/>
+ <g fill="none" stroke="#c8bea7" stroke-width="1" stroke-dasharray="3 4">
+  <line x1="274" y1="24" x2="274" y2="216"/>
+ </g>
+ <text x="30" y="39" fill="#5a5244" font-family="Courier New, monospace" font-size="12">DIE 17 · 3:1 PROOF</text>
+ <path transform="translate(68 58) scale(2.8)" d="M0 0H30l4 5h5m6-5h5v50H0V0M0 0L50 50" fill="none" stroke="#71382c" stroke-width="2.2"/>
+ <text x="292" y="39" fill="#5a5244" font-family="Courier New, monospace" font-size="12">1:1 TEST STRIKES</text>
+ <path transform="translate(298 86)" d="M0 0H30l4 5h5m6-5h5v50H0V0M0 0L50 50" fill="none" stroke="#71382c" stroke-width="3"/>
+ <path transform="translate(382 86)" d="M0 0H30l4 5h5m6-5h5v50H0V0M0 0L50 50" fill="none" stroke="#71382c" stroke-width="3" opacity=".38"/>
+ <text x="292" y="164" fill="#6b6150" font-family="Courier New, monospace" font-size="11">EDGE: CHIPPED</text>
+ <text x="292" y="179" fill="#6b6150" font-family="Courier New, monospace" font-size="11">BEFORE REBINDING</text>
+ <text x="292" y="201" fill="#6b6150" font-family="Songti SC, SimSun, serif" font-size="12">重装前顶边已缺</text>
+ <text x="24" y="256" fill="#39352d" font-family="Courier New, monospace" font-size="15">CORE-17 · DIE 17 · ZEPHYR FACSIMILE</text>
+ <text x="24" y="282" fill="#514b3f" font-family="Courier New, monospace" font-size="12">IMPRESSION SHEET / 印模试打样</text>
+</svg>

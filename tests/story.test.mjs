@@ -86,7 +86,8 @@ test('nine-era multilingual loop register is complete and only renders after cam
  assert.equal(plates.length,5);
  for(const l of plates){assert.match(l.image,/^assets\/loop-[a-z]+\.svg$/);assert.ok(existsSync(new URL('../'+l.image,import.meta.url)),l.image);assert.equal(typeof l.alt?.zh,'string');assert.equal(typeof l.alt?.en,'string');assert.match(l.catalog,/^\w+-\d+$/);}
  assert.ok(existsSync(new URL('../assets/loop-sheet.svg',import.meta.url)));
- assert.match(readFileSync(new URL('../log.html',import.meta.url),'utf8'),/assets\/loop-sheet\.svg/);
+ const log=readFileSync(new URL('../log.html',import.meta.url),'utf8');
+ assert.match(log,/assets\/han-17-detail\.svg/);assert.match(log,/assets\/bag-17-detail\.svg/);assert.doesNotMatch(log,/assets\/loop-sheet\.svg/);
  assert.doesNotMatch(g.t.finaleView(),/loop-register/);
  advance(g,20);await verifyReceipt(g);g.t.mutate(s=>s.capstoneOk=true);resolve(g);
  assert.equal(g.t.campaignClosed(),true);
