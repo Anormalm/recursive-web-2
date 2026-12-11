@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 480 326" role="img" aria-labelledby="title desc">
+ <title id="title">CORE-18 — 透光叠图 / Tracing overlay (NIP-17 · ATH-17 · LAT-17)</title>
+ <!-- registration: die-17 · leaves: nip-17, ath-17, lat-17 · locked on top-right notch -->
+ <desc id="desc">Three translucent vellum tracings (NIP-17 Sumerian, ATH-17 Greek, LAT-17 Latin) pinned together so their blank lines and chipped Die 17 marks align into one sharp impression.</desc>
+ <rect width="480" height="326" fill="#f7f4ec"/>
+ <rect x="18" y="20" width="440" height="218" fill="#dfd2b5" fill-opacity=".42" stroke="#9e8c68" stroke-width="1" transform="rotate(-1.2 240 129)"/>
+ <rect x="20" y="22" width="440" height="218" fill="#d9dcd6" fill-opacity=".42" stroke="#8a8f88" stroke-width="1" transform="rotate(.9 240 131)"/>
+ <rect x="19" y="21" width="440" height="218" fill="#ece4d0" fill-opacity=".55" stroke="#a69878" stroke-width="1"/>
+ <circle cx="38" cy="38" r="5" fill="#743C37" opacity=".72"/>
+ <circle cx="38" cy="38" r="2" fill="#f7f4ec"/>
+ <g font-family="Courier New, monospace" font-size="11" fill="#6b6150">
+  <text x="54" y="42">NIP-17 · c. 1750 BCE</text>
+  <text x="54" y="102">ATH-17 · c. 450 BCE</text>
+  <text x="54" y="162">LAT-17 · c. 850</text>
+ </g>
+ <text x="54" y="72" fill="#463a2a" font-family="Courier New, monospace" font-size="19" opacity=".82">MU NU.SAR</text>
+ <text x="54" y="132" fill="#3a3d38" font-family="Georgia, serif" font-size="19" lang="grc" opacity=".84">τὸ ὄνομα οὐ γέγραπται</text>
+ <text x="54" y="190" fill="#3e3322" font-family="Georgia, serif" font-size="18" lang="la" opacity=".88">Nomen possessoris deest.</text>
+ <text x="54" y="212" fill="#743C37" font-family="Georgia, serif" font-style="italic" font-size="12" lang="la">ne suppleas</text>
+ <g stroke="#7d725e" stroke-width="1.2" opacity=".55">
+  <line x1="54" y1="80" x2="292" y2="80"/>
+  <line x1="54" y1="140" x2="292" y2="140"/>
+  <line x1="54" y1="198" x2="292" y2="198"/>
+ </g>
+ <g stroke="#8c7f68" stroke-width=".8" stroke-dasharray="3 3" opacity=".7">
+  <line x1="378" y1="90" x2="378" y2="188"/>
+  <line x1="330" y1="139" x2="426" y2="139"/>
+ </g>
+ <path transform="translate(351 113)" d="M0 0H30l4 5h5m6-5h5v50H0V0M0 0L50 50" fill="none" stroke="#8e7356" stroke-width="2" opacity=".32"/>
+ <path transform="translate(354 115)" d="M0 0H30l4 5h5m6-5h5v50H0V0M0 0L50 50" fill="none" stroke="#6f7570" stroke-width="2" opacity=".32"/>
+ <path transform="translate(353 114)" d="M0 0H30l4 5h5m6-5h5v50H0V0M0 0L50 50" fill="none" stroke="#71382c" stroke-width="3"/>
+ <text x="24" y="270" fill="#39352d" font-family="Courier New, monospace" font-size="13">CORE-18 · TRACING OVERLAY · NIP-17 / ATH-17 / LAT-17</text>
+ <text x="24" y="294" fill="#4f483d" font-family="Songti SC, SimSun, serif" font-size="13">三页叠在一起，缺口分毫不差。</text>
+ <text x="24" y="314" fill="#514b3f" font-family="Georgia, serif" font-size="12">Laid together, the chip registers to the millimetre.</text>
+</svg>

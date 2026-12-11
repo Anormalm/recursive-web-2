@@ -64,6 +64,26 @@ for(const [name,base] of [['root','/'],['project','/recursive-web-2/']])test('pl
  const blankSheet=readFileSync(join(out,'core-17/blank-holder-sheet.txt'),'utf8');
  assert.match(blankSheet,/^﻿泽风计划/);assert.match(blankSheet,/Fictional archive material/);
  assert.match(blankSheet,/HOLDER: _+/);assert.match(blankSheet,/does not log downloads or read local files/);
+ assert.match(blankSheet,/core-18\//);
+ const core18Html=readFileSync(join(out,'core-18/index.html'),'utf8');
+ assert.equal((core18Html.match(/class="i18n-zh"/g)||[]).length,(core18Html.match(/class="i18n-en"/g)||[]).length);
+ const core18Url=new URL('core-18/',site);
+ for(const item of ['survey-1998-revoked-card.svg','tracing-overlay.svg','1998-margin-copy.txt']){
+  assert.ok(core18Html.includes(`href="${item}"`),item);
+  assert.equal(new URL(item,core18Url).pathname,base+'core-18/'+item);
+  assert.ok(existsSync(join(out,'core-18',item)),item);
+ }
+ const card=readFileSync(join(out,'core-18/survey-1998-revoked-card.svg'),'utf8');
+ assert.match(card,/REVOKED/);assert.match(card,/ORIGINAL REMOVED/);assert.ok(!card.includes(mark(images[0])));
+ assert.doesNotMatch(card,/<script|<foreignObject|\b(?:href|src)\s*=|url\((?!#)/i);
+ const overlay=readFileSync(join(out,'core-18/tracing-overlay.svg'),'utf8');
+ assert.ok(overlay.includes(mark(images[0])));for(const code of ['NIP-17','ATH-17','LAT-17'])assert.ok(overlay.includes(code),code);
+ assert.doesNotMatch(overlay,/<script|<foreignObject|\b(?:href|src)\s*=|url\((?!#)/i);
+ assert.match(core18Html,/class="light-table"/);for(const id of ['lt-nip','lt-ath','lt-han','lt-lat','lt-bag'])assert.ok(core18Html.includes(`id="${id}"`),id);
+ const margin=readFileSync(join(out,'core-18/1998-margin-copy.txt'),'utf8');
+ assert.match(margin,/^﻿泽风计划/);assert.match(margin,/Fictional archive material/);
+ assert.match(margin,/CORE-18/);assert.match(margin,/does not log downloads or read local files/);
+ assert.match(html,/id="err-path"/);assert.match(html,/SEGMENT ERR-PAGE :: VF BHGFVQR/);
  mkdirSync(join(out,'tests'));writeFileSync(join(out,'tests','probe.txt'),'excluded fixture');
  assert.throws(()=>execFileSync(process.execPath,[...args,'--verify'],{stdio:'pipe'}));
 });

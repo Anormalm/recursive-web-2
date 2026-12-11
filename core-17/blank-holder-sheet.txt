@@ -9,6 +9,7 @@ CORE-17 · 未编目空白单 / Uncatalogued blank sheet
 - BAG-17               持有人栏空，重抄 / Holder blank, recopied
 - WX-1946-011          持有人栏空，2026 补录 / Holder blank, backfilled 2026
 - 1986-VERSO           退回桌面 / Returned to desk
+- 1998-SURVEY          已注销，不在本根下 / Revoked, not under this root (core-18/)
 - 2026-02-18 (clean)   清本再次署名 / Clean copy signed again
 
 下一份 / NEXT COPY:

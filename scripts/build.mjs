@@ -21,7 +21,7 @@ function physicalPath(path){return existsSync(path)?realpathSync(path):resolve(p
 const sourceRoot=realpathSync(root),physicalOut=physicalPath(outDir);
 const outputRelative=relative(sourceRoot,physicalOut);
 if(outputRelative===''||relative(physicalOut,sourceRoot).split(sep)[0]!=='..')throw Error('Output must not contain the source repository');
-const files=['index.html','catalog.html','log.html','404.html','finale.html','core-17','assets','evidence','config.js','data.js','js','styles.css','robots.txt','ai-plugin.json'];
+const files=['index.html','catalog.html','log.html','404.html','finale.html','core-17','core-18','assets','evidence','config.js','data.js','js','styles.css','robots.txt','ai-plugin.json'];
 // Explicit player-only manifest. Do not replace with a recursive repository copy.
 if(outputRelative.split(sep)[0]!=='..'&&files.concat(['scripts','tests','.git','.github']).includes(outputRelative.split(sep)[0]))throw Error('Output must not overwrite source files');
 const config={window:{}};vm.runInNewContext(readFileSync(resolve(root,'config.js'),'utf8'),config);

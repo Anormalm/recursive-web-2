@@ -1,0 +1,37 @@
+﻿泽风计划 / PROJECT ZEPHYR
+虚构档案材料 / Fictional archive material
+
+1998-07-14 · 外业勘测边注副本 / Field-survey margin copy
+2026-01-09 · 随 CORE-18 注销件移出馆藏 / Removed from holdings with CORE-18
+
+我把外业原页拿走了，只留了这张注销卡在袋子里。
+只要我不把原件交回 CORE-17，系统就只能把整条链标成“已注销”，踢出馆藏。
+踢出去以后，它就不会再重装、不会再补录、也不会把空白再印给下一个当班的人。
+
+代价是这份记录不再算“馆藏”。目录里查不到它，后面的报告也不会引它。
+但至少这一次，这张纸停下来了。
+
+如果后来还有人在别的年代看到那个缺角的方框——
+别把它修整齐。带走它，或者让它注销。
+
+签名：［裁去］
+处理链：survey-idx → legacy-import → CORE-18
+袋内另附：透光叠图（NIP-17 / ATH-17 / LAT-17）。
+
+附：本站为静态存档，不记录下载，也不读取本机文件。
+
+I took the original survey sheet out and left only this revocation card in the sleeve.
+As long as I don’t return the original to CORE-17, the system can only stamp the whole chain “revoked” and drop it from the holdings.
+Once it’s dropped, it won’t be rebound, won’t be backfilled, and won’t print a fresh blank for the next shift.
+
+The cost is that this record no longer counts as part of the holdings. The catalog won’t list it, and later reports won’t cite it.
+At least this once, the page stopped.
+
+If someone in another era sees that chipped square again —
+don’t make it neat. Take it out, or let it be revoked.
+
+Signature: [cut away]
+Chain: survey-idx -> legacy-import -> CORE-18
+Also in sleeve: tracing overlay (NIP-17 / ATH-17 / LAT-17).
+
+Note: This is a static archive. It does not log downloads or read local files.
