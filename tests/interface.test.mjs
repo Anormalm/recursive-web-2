@@ -92,6 +92,9 @@ test('detached plate references resolve to a stable bilingual catalogue row with
   }
   const href=new URL(link.href);assert.equal(href.pathname,'/recursive-web-2/log.html');assert.equal(href.hash,'#external-comparison');assert.equal(href.searchParams.get('lang'),locale);
   p.search('stepped gap');assert.equal(p.rows().length,0);assert.equal(p.nodes['catalog-empty'].hidden,false);assert.match(p.nodes['catalog-empty'].textContent,/没有匹配|Nothing matches/);
+  for(const [probe,pattern] of [['ＣＯＲＥ－１７',/core-17\//],['core-18',/core-18\//],['DIE-17',/core-17\//],['nip-17',/core-18\//]]){
+   p.search(probe);assert.equal(p.rows().length,0,probe);assert.equal(p.nodes['catalog-empty'].hidden,false);assert.match(p.nodes['catalog-empty'].textContent,pattern,probe);
+  }
   p.search('HAN-17');link.focus();
   const next=locale==='zh'?'en':'zh';p.location.search='?lang='+next;p.update({...p.model,locale:next,files:[{id:'registry',title:'Registry',accessible:true}]});
   assert.deepEqual(p.rows(),[row]);assert.equal(p.document.activeElement,link);assert.equal(link.focusOptions.preventScroll,true);

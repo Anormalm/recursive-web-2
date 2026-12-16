@@ -450,4 +450,11 @@ Verified locally: 154/154 tests including `core-18/` manifest/asset/BOM/SVG chec
 - Extended `404.html`'s safe `textContent` path echo with dry archival index notes when a reader probes known fictional codes (`han-17`, `bag-17`, `nip-17`, `ath-17`, `lat-17`, `die-17`), without spoiling destinations or writing browser state.
 - Added one-tap `download` links (`保存副本 / Save copy`) beside the three keepable text files (`2026-02-18-comparison-proof-v1.txt`, `core-17/blank-holder-sheet.txt`, `core-18/1998-margin-copy.txt`) for phone/desktop readers, and extended `ZephyrDev.query(id)` in `js/engine.js` with case-insensitive archival responses for `CORE-18`, `DIE-17`, `HAN-17`, `BAG-17`, `NIP-17`, `ATH-17`, and `LAT-17` while keeping all existing entries unchanged.
 
-The user subsequently authorized committing, pushing, and deploying this full discovery trail to `main` via the `Player site` GitHub Actions workflow.
+The user subsequently authorized committing, pushing, and deploying this full discovery trail to `main` via the `Player site` GitHub Actions workflow (`6d7958d`, run `49744899618`; 20/20 checked files matched byte-for-byte and 6/6 excluded paths returned 404).
+
+### Blind-walkthrough friction pass (local)
+
+- Restrained the global footer on `index.html`, `catalog.html`, `log.html`, and `finale.html`: removed the screen-1 “full chain includes one physical QR pickup” game disclaimer while keeping explicit “Fictional archive” disclosure and a one-click `Participation & field safety` link/button (`data-panel="participation"` on engine pages, `index.html#participation` on static `log.html`). The full uncollapsed no-travel warning remains on `ZF-2026-043` and inside the Participation panel.
+- Added exact-code archival status responses in `js/game-ui.js` when a reader searches `CORE-17`, `CORE-18`, `DIE-17`, `NIP-17`, `ATH-17`, or `LAT-17` in the catalog, returning zero rows with a bilingual directory note (`core-17/` or `core-18/`) so non-technical and mobile readers do not hit a dead end without clicking a spoiler shortcut.
+
+Local only; not committed, pushed, or deployed.

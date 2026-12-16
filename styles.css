@@ -497,6 +497,7 @@ main{width:100%;min-width:0}
 .print-marginalia{display:none}
 .err-home{display:inline-block;margin-top:28px;font-size:15px;padding:6px 0}
 body>footer{max-width:908px;margin:auto;padding:12px 24px 32px;text-align:left;font-size:13px;color:var(--secondary);line-height:1.9}
+.footer-link{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:inherit;color:var(--secondary)}
 body>noscript{display:block;max-width:860px;margin:24px auto;padding:18px 24px;color:var(--ink)}
 .reveal,.gacha-card{opacity:1}
 

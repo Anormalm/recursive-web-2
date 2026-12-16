@@ -703,17 +703,19 @@ function loopsBody(){
    if(idx<0||!isAccessible(idx))idx=Math.max(0,D.steps.findIndex(step=>released(step.day)));
    if(idx<0)idx=0;
    activateFile(D.steps[idx].id,true);station.arrived=true;if(!rid||rid!==D.steps[idx].id)updateFileRoute(D.steps[idx].id);if(params.get('view')==='original'&&isAccessible(idx))station.mode='original';const sceneId=params.get('scene');if(sceneId&&recoveredAvailable(sceneId)){station.storyReview=sceneId;station.mode='story';try{const args=new URLSearchParams(location.search);args.set('scene',sceneId);history.replaceState(null,'',location.pathname+'?'+args.toString()+location.hash);}catch{}}paintStation();updateProgress();
-   const top=document.querySelector('.top');
+   const top=document.querySelector('.top'),footer=document.querySelector('body > footer');
    if(top)wire(top);
+   if(footer)wire(footer);
    if(location.hash==='#panel')openPanel('notes');
+   else if(location.hash==='#participation')openPanel('participation');
    const backdrop=document.getElementById('backdrop');
    if(backdrop)backdrop.addEventListener('click',closePanel);
    const dclose=document.getElementById('drawer-close');
    if(dclose)dclose.addEventListener('click',closePanel);
    return}
   const fb=document.getElementById('finale-body');
-  if(fb){REL='./';fb.innerHTML=finaleView();emitConsole();wire(fb);const top=document.querySelector('.top');if(top)wire(top);document.getElementById('backdrop')?.addEventListener('click',closePanel);document.getElementById('drawer-close')?.addEventListener('click',closePanel);animateIn(fb);return}
-  const top=document.querySelector?.('.top');if(top)wire(top);document.getElementById('backdrop')?.addEventListener('click',closePanel);document.getElementById('drawer-close')?.addEventListener('click',closePanel);
+  if(fb){REL='./';fb.innerHTML=finaleView();emitConsole();wire(fb);const top=document.querySelector('.top'),footer=document.querySelector('body > footer');if(top)wire(top);if(footer)wire(footer);document.getElementById('backdrop')?.addEventListener('click',closePanel);document.getElementById('drawer-close')?.addEventListener('click',closePanel);animateIn(fb);return}
+  const top=document.querySelector?.('.top'),footer=document.querySelector?.('body > footer');if(top)wire(top);if(footer)wire(footer);document.getElementById('backdrop')?.addEventListener('click',closePanel);document.getElementById('drawer-close')?.addEventListener('click',closePanel);
  }
  let availabilityKey;
  function refreshAvailability(){syncState();const key=D.steps.map(s=>released(s.day)).join(',');if(availabilityKey!==undefined&&key!==availabilityKey){reboot();renderFinale();maybeAutoSeal();}availabilityKey=key;notifyUI();}
