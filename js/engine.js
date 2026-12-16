@@ -667,6 +667,13 @@ function loopsBody(){
  // 源码层：控制台属于档案系统，只留记录，不给答案。
  const loreMap={
   'CORE-17':'第 17 号构建源。三个年代的索引都指向它。删除请求：三次，全部驳回。',
+  'CORE-18':'第 18 号处理链。1998 年外业勘测原件未归库，整条链已于 2026-01-09 盖注销章移出馆藏。见 core-18/。',
+  'DIE-17':'第十七号印模。顶边近右角处重装前已缺，试打样留存于 core-17/die-impression.svg。',
+  'HAN-17':'外馆木牍局部抄件。空白持有人栏，旁印第十七号印模。同袋另有一份未署名校样。',
+  'BAG-17':'外馆纸册局部抄件（阿拉伯语）。顶边缺口与 HAN-17 重合。',
+  'NIP-17':'外馆泥板抄件（苏美尔语转写）。透光叠图留存于 core-18/。',
+  'ATH-17':'外馆石刻抄件（古希腊语）。透光叠图留存于 core-18/。',
+  'LAT-17':'外馆羊皮纸抄件（拉丁语）。页边注：ne suppleas（勿补）。透光叠图留存于 core-18/。',
   '004':'转录备注 004：本页在恢复时缺少签发栏。签发人身份未确立。',
   'Z-00':'收件人档案。物品：A4 纸一张（仅印 QR）。状态：待领取。',
   'WX-17':'1946 年设备登记编号。持有人栏：[FIELD LOST]。',
@@ -674,7 +681,7 @@ function loopsBody(){
   'BOOT':'引导日志只写入档案系统。它不解释自己。'
  };
  function emitConsole(){const style='color:#b23a2e;font-family:monospace;font-size:12px';console.log('%cARCHIVE-00 :: 20 FILES RESTORED',style);console.log('%cTRANSFER LOG :: VOL. 042 :: SEGMENTS IN ORDER: SYS-LOG / ROBOT / ERR-PAGE / INDEX',style);console.log('%cSEGMENT SYS-LOG :: 54 48 45 20',style);console.log('%cLINE-A :: B-SIDE PLAYBACK 7 4 9 12 1 8 5 13 3 11 2 10 6 :: REEL UNUSABLE',style);console.log('%c系统不回答没有编号的问题。',style)}
- window.ZephyrDev={getProgress:()=>({stepUnlocked:state.stepUnlocked,current:state.current,solved:{...state.solved}}),getManual:()=>D.manual,getAnnex:()=>D.annex,query:id=>loreMap[id]||'INDEX NOT FOUND'};
+ window.ZephyrDev={getProgress:()=>({stepUnlocked:state.stepUnlocked,current:state.current,solved:{...state.solved}}),getManual:()=>D.manual,getAnnex:()=>D.annex,query:id=>loreMap[String(id??'').trim().toUpperCase()]||'INDEX NOT FOUND'};
  /* Presentation receives metadata, never original bodies or writable save state. */
  function uiModel(){
   const viewed=curStep?stepIdx(curStep.id):state.current;

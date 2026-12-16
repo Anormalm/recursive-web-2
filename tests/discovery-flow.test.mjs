@@ -71,4 +71,6 @@ test('deliberate associated-record and recovered-note views restore independent 
 test('production fixture API and synthetic checks are absent, canonical boot marker retained',()=>{
  const source=readFileSync(new URL('../js/engine.js',import.meta.url),'utf8');assert.equal((source.match(/readSealFromUrl\(\);init\(\);/g)||[]).length,1);assert.doesNotMatch(source,/window\.test\s*=|synthetic capstone|synthetic local receipt/);
  const model=setup().t.uiModel();for(const key of ['chapters','frontierId','completed','total','storyPending'])assert.equal(Object.hasOwn(model,key),false);
+ const dev=setup().ctx.window.ZephyrDev;
+ assert.match(dev.query('core-18'),/core-18\//);assert.match(dev.query('DIE-17'),/die-impression\.svg/);assert.match(dev.query('han-17'),/未署名校样/);assert.equal(dev.query('UNKNOWN-99'),'INDEX NOT FOUND');
 });

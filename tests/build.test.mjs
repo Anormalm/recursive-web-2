@@ -24,11 +24,18 @@ for(const [name,base] of [['root','/'],['project','/recursive-web-2/']])test('pl
  assert.match(log,/id="external-comparison"/);
  const panel=log.split('<li id="external-comparison">')[1].split('</li>')[0];
  const plates=['assets/han-17-detail.svg','assets/bag-17-detail.svg'];
- const proof='evidence/2026-02-18-comparison-proof-v1.txt',clean='evidence/2026-02-18-comparison-clean-v2.txt';
- for(const resource of [...plates,proof,clean]){
+ const proof='evidence/2026-02-18-comparison-proof-v1.txt',clean='evidence/2026-02-18-comparison-clean-v2.txt',cardPng='assets/han-17-card.png';
+ for(const resource of [...plates,proof,clean,cardPng]){
   assert.ok(panel.includes(`href="${resource}"`),resource);
   assert.equal(new URL(resource,logUrl).pathname,base+resource);assert.ok(existsSync(join(out,resource)),resource);
  }
+ const png=readFileSync(join(out,cardPng));
+ assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ const pngText=png.toString('latin1');
+ assert.match(pngText,/Title\x00HAN-17 \/ ZEPHYR FACSIMILE/);
+ assert.match(pngText,/Source\x00https:\/\/anormalm\.com\/recursive-web-2\//);
+ assert.match(pngText,/Comment\x00INGEST_ROOT: core-17\/ \| DIE: 17/);
+ assert.match(pngText,/Disclaimer\x00Fictional archive material/);
  const images=plates.map(file=>readFileSync(join(out,file),'utf8'));
  const mark=image=>image.match(/<path transform="translate\(348 112\)" d="([^"]+)"/)?.[1];
  assert.ok(mark(images[0])?.includes('l4 5h5m6-5'));assert.equal(mark(images[0]),mark(images[1]));
@@ -83,7 +90,11 @@ for(const [name,base] of [['root','/'],['project','/recursive-web-2/']])test('pl
  const margin=readFileSync(join(out,'core-18/1998-margin-copy.txt'),'utf8');
  assert.match(margin,/^﻿泽风计划/);assert.match(margin,/Fictional archive material/);
  assert.match(margin,/CORE-18/);assert.match(margin,/does not log downloads or read local files/);
- assert.match(html,/id="err-path"/);assert.match(html,/SEGMENT ERR-PAGE :: VF BHGFVQR/);
+ assert.match(html,/id="err-path"/);assert.match(html,/SEGMENT ERR-PAGE :: VF BHGFVQR/);assert.match(html,/INDEX NOTE :: NOT A DIRECTORY/);
+ for(const doc of [log,coreHtml,core18Html])assert.match(doc,/class="print-marginalia"/);
+ assert.match(panel,/download="2026-02-18-comparison-proof-v1\.txt"/);
+ assert.match(coreHtml,/download="blank-holder-sheet\.txt"/);
+ assert.match(core18Html,/download="1998-margin-copy\.txt"/);
  mkdirSync(join(out,'tests'));writeFileSync(join(out,'tests','probe.txt'),'excluded fixture');
  assert.throws(()=>execFileSync(process.execPath,[...args,'--verify'],{stdio:'pipe'}));
 });
